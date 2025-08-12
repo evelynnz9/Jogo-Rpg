@@ -1,0 +1,200 @@
+Jogo RPG
+
+Grupo: Evelyn, Hemylly e Maria Clara
+
+programa {
+  funcao inicio() {
+    cadeia nome, culpado
+    inteiro decisao, tempo_restante = 5, pontos = 0
+    inteiro investigacoes = 0
+    inteiro interrogatorios = 0
+
+
+    logico pista_hall = falso
+    logico pista_restauro = falso
+    logico pista_gravacao = falso
+    logico pista_luvas = falso
+    logico pista_biblioteca = falso
+    logico pista_jardim = falso
+    logico pista_refeitorio = falso
+    logico tem_chave = falso
+
+
+    escreva("Uma obra valiosa desapareceu do Museu Central. Você é o Detetive e tem 5 horas para encontrar pistas,\n")
+    escreva("interrogar suspeitos e descobrir o culpado antes que seja tarde. Cada decisão conta!\n")
+    escreva("Qual vai ser o seu nome como detetive?: ")
+    leia(nome)
+    escreva("Olá, Detetive ", nome, ". Você pode investigar três locais antes do tempo acabar: \n")
+
+
+    enquanto (investigacoes < 3 e tempo_restante > 0) {
+      escreva("\nEscolha um local para investigar (", 3 - investigacoes, " investigações restantes):\n")
+      escreva("1 - Hall de entrada\n")
+      escreva("2 - Sala de restauro\n")
+      escreva("3 - Sala de segurança\n")
+      escreva("4 - Galeria antiga\n")
+      escreva("5 - Biblioteca\n")
+      escreva("6 - Jardim\n")
+      escreva("7 - Refeitório do Museu\n")
+      escreva("Digite o número do local:\n ")
+      leia(decisao)
+
+
+      se (decisao == 1 e nao pista_hall) {
+        escreva("Você encontrou pegadas suspeitas e uma câmera danificada.\n")
+        escreva("Notou que as pegadas mudam de sapato para um tipo de tênis em certo ponto, sugerindo troca de calçado.\n")
+        pista_hall = verdadeiro
+        investigacoes = investigacoes + 1
+        tempo_restante = tempo_restante - 1
+      }
+      senao se (decisao == 2 e nao pista_restauro) {
+        escreva("Você encontrou uma chave caída no chão.\n")
+        escreva("Além disso, há manchas de tinta fresca em um pano, algo estranho para essa área.\n")
+        pista_restauro = verdadeiro
+        tem_chave = verdadeiro
+        investigacoes = investigacoes + 1
+        tempo_restante = tempo_restante - 1
+      }
+      senao se (decisao == 3 e nao pista_gravacao) {
+        escreva("Você encontrou a gravação de uma figura misteriosa perto da obra às 2h.\n")
+        escreva("Percebe que a gravação tem uma falha de áudio proposital exatamente no momento do furto.\n")
+        pista_gravacao = verdadeiro
+        investigacoes = investigacoes + 1
+        tempo_restante = tempo_restante - 1
+      }
+      senao se (decisao == 4 e nao pista_luvas) {
+        escreva("Você encontrou luvas jogadas atrás de um pedestal.\n")
+        escreva("As luvas estão com pó de gesso, indicando possível ligação com trabalhos em esculturas.\n")
+        pista_luvas = verdadeiro
+        investigacoes = investigacoes + 1
+        tempo_restante = tempo_restante - 1
+      }
+      senao se (decisao == 5 e nao pista_biblioteca) {
+        escreva("Na biblioteca, encontrou anotações suspeitas sobre o sistema de segurança.\n")
+        escreva("Algumas anotações estão em código ou siglas que podem ser decifradas.\n")
+        pista_biblioteca = verdadeiro
+        investigacoes = investigacoes + 1
+        tempo_restante = tempo_restante - 1
+      }
+      senao se (decisao == 6 e nao pista_jardim) {
+        escreva("No jardim, encontrou um bilhete rasgado com uma ameaça velada.\n")
+        escreva("Além disso, percebe um rastro recente de folhas pisadas levando para uma saída lateral.\n")
+        pista_jardim = verdadeiro
+        investigacoes = investigacoes + 1
+        tempo_restante = tempo_restante - 1
+      }
+      senao se (decisao == 7 e nao pista_refeitorio) {
+        escreva("Você encontrou pratos sujos para duas pessoas, embora o turno fosse individual.\n")
+        escreva("Ao lado, um café energético ainda cheio. Você o toma para se manter alerta e ganha mais tempo!\n")
+        pista_refeitorio = verdadeiro
+        investigacoes = investigacoes + 1
+        tempo_restante = tempo_restante + 1
+      }
+      senao {
+        escreva("Local inválido ou já investigado. Tente outro local.\n")
+      }
+      escreva("Horas restantes: ", tempo_restante, "\n")
+    }
+
+
+    se (tem_chave) {
+      escreva("Você usou a chave para abrir uma porta trancada nos fundos do museu.\n")
+      escreva("Dentro, encontrou uma mochila com um crachá do segurança e panfletos sobre venda de arte ilegal.\n")
+      pontos = pontos + 2
+    }
+
+
+    enquanto (interrogatorios < 2 e tempo_restante > 0) {
+      escreva("\nVocê pode interrogar um dos suspeitos (Interrogatório ", interrogatorios + 1, " de 2):\n")
+      escreva("1 - Segurança do Museu\n")
+      escreva("2 - Faxineira\n")
+      escreva("3 - Curador\n")
+      escreva("4 - Técnico\n")
+      escreva("Escolha entre 1 a 4: ")
+      leia(decisao)
+
+
+      se (decisao == 0) {
+        escreva("Você decidiu parar de interrogar.\n")
+        pare
+      }
+
+
+      se (decisao == 1) {
+        escreva("O segurança está nervoso, diz que dormiu no turno.\n")
+      }
+      senao se (decisao == 2) {
+        escreva("A faxineira está calma, diz que saiu mais cedo naquele dia.\n")
+      }
+      senao se (decisao == 3) {
+        escreva("O curador parece preocupado. Diz que perdeu o controle da segurança recentemente.\n")
+      }
+      senao se (decisao == 4) {
+        escreva("O técnico diz que estava consertando o sistema de alarme, e não viu nada.\n")
+      }
+      senao {
+        escreva("Opção inválida. Você perdeu tempo.\n")
+      }
+
+
+      tempo_restante = tempo_restante - 1
+      interrogatorios = interrogatorios + 1
+      escreva("Horas restantes: ", tempo_restante, "\n")
+
+
+      se (tempo_restante <= 0) {
+        escreva("Seu tempo acabou para interrogar suspeitos.\n")
+        pare
+      }
+    }
+
+
+    se (pista_hall) {
+      pontos = pontos + 1
+    }
+    se (pista_restauro) {
+      pontos = pontos + 1
+    }
+    se (pista_gravacao) {
+      pontos = pontos + 1
+    }
+    se (pista_luvas) {
+      pontos = pontos + 1
+    }
+    se (pista_biblioteca) {
+      pontos = pontos + 1
+    }
+    se (pista_jardim) {
+      pontos = pontos + 1
+    }
+    se (pista_refeitorio) {
+      pontos = pontos + 1
+    }
+
+
+    escreva("\nBaseado nas pistas, quem você acha que é o culpado?\n")
+    escreva("1 - Segurança\n")
+    escreva("2 - Faxineira\n")
+    escreva("3 - Curador\n")
+    escreva("4 - Técnico\n")
+    leia(culpado)
+
+
+    se (culpado == "1" e pontos >= 4) {
+      escreva("\nVocê acertou! O segurança era o culpado.\n")
+      escreva("Com as evidências coletadas, ele foi preso e a obra foi recuperada.\n")
+      escreva("Parabéns, Detetive ", nome, "! Caso encerrado com sucesso.\n")
+    }
+    senao se (culpado == "1") {
+      escreva("\nVocê acusou o segurança, mas faltaram provas fortes.\n")
+      escreva("Ele foi liberado e o caso continua em aberto.\n")
+    }
+    senao {
+      escreva("Você acusou a pessoa errada. O verdadeiro culpado (segurança) fugiu com a obra.\n")
+      escreva("Caso encerrado com falha. Boa sorte da próxima vez, Detetive ", nome, ".\n")
+     
+     
+    }
+  }
+}
+
